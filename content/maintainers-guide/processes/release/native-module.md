@@ -20,13 +20,14 @@ The module should be valid which means:
 
 - it works as expected
 - it complies with modules [contribution guidelines][contribution-guidelines]: license headers must be valid and necessary files (LICENSE, CONTRIBUTORS) must be embedded
+- it declares the PrestaShop versions it supports (`ps_versions_compliancy` in `<module_name>.php`), and has been tested on each of them, including PrestaShop 9 when it is declared as compatible
 
 ### Recommended requirements
 
 It is recommended:
 
-- to have enabled [Release Drafter](https://github.com/release-drafter/release-drafter) on the module to automatize the process of creating a new GitHub release
-- have enabled some Continous Integration tools such as phpstan or php-cs-fixer on the module
+- to have enabled [Release Drafter](https://github.com/release-drafter/release-drafter) on the module to automate the process of creating a new GitHub release
+- to have enabled some Continuous Integration tools such as phpstan or php-cs-fixer on the module
 
 These tools will help releasing a clean module in a smooth manner but the release can happen without them.
 
@@ -81,7 +82,7 @@ In the content section, write a small changelog: list the PRs merged since the l
 
 Attach to GitHub release a stand-alone ready-to-use ZIP archive of the module.
 
-This archive must be a stand-alone running module, which means it musts embeds all necessary files for its correct behavior. This includes bundled frontend assets (JS, CSS), NPM dependencies or Composer dependencies.
+This archive must be a stand-alone running module, which means it must embed all necessary files for its correct behavior. This includes bundled frontend assets (JS, CSS), NPM dependencies or Composer dependencies.
 
 ### Create a new milestone
 
@@ -97,6 +98,13 @@ PrestaShop 1.7 and 1.6 instances were able to download new versions of modules t
 
 When a `master` branch of one of these modules receives an update, Addons API will update the ZIP it delivers with the new content within 24 hours.
 
-PrestaShop 8 and later now relies on [PrestaShop Modules Distribution API](https://github.com/PrestaShop/distribution-api) that monitors GitHub releases and allow PrestaShop instances to poll for new module versions and download them.
+PrestaShop 8 and 9 rely on the [PrestaShop Modules Distribution API](https://github.com/PrestaShop/distribution-api), which monitors GitHub releases and allows PrestaShop instances to poll for new module versions and download them.
+
+### Ship the new version with PrestaShop
+
+No manual action is needed to include the new module version in PrestaShop. An [automated workflow](https://github.com/PrestaShop/PrestaShop/blob/develop/.github/workflows/cron_php_update_modules.yml) in the core repository runs daily, detects new releases of PrestaShop packages (modules, themes and libraries) and opens a Pull Request to update them on the maintained branches.
+
+The release of PrestaShop itself is handled by PrestaShop SA, see [How to release a new PrestaShop version][prestashop-release].
 
 [contribution-guidelines]: {{< devdocs "contribute/contribution-guidelines/project-modules/" >}}
+[prestashop-release]: {{< relref "prestashop/_index.md" >}}
