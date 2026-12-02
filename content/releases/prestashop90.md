@@ -158,7 +158,7 @@ image: "images/Version9Banner.png"
                         </a>
                     </p>
                     <p class="text-center custom-distro-link">
-                        <a class="text-muted" href="https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/create-build/#6-build-the-zip-archive">Looking for a way to create your own distribution of PrestaShop 9?</a>
+                        <a class="text-muted" href="https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/#build-your-own-package">Looking for a way to create your own distribution of PrestaShop 9?</a>
                     </p>
                 </div>
             </div>

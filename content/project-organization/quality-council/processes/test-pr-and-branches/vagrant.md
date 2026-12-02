@@ -7,7 +7,7 @@ aliases:
 {{% notice warning %}}
 **Vagrant repository is no longer updated.** 
 
-To test the PrestaShop pull requests, we recommend using the [Docker environment](https://devdocs.prestashop-project.org/8/contribute/contribute-pull-requests/contribute_using_docker/) or local installation.
+To test the PrestaShop pull requests, we recommend using the [Docker environment](https://devdocs.prestashop-project.org/9/contribute/contribute-pull-requests/contribute_using_docker/) or local installation.
 {{% /notice %}}
 
 # Using the Vagrant virtual machine
