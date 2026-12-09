@@ -282,135 +282,60 @@
     </div>
     <div class="row mx-xl-2">
       
+<div id="toc" class="col-xl-2 order-xl-1">
+  <div class="wrapper">
+    <div class="toc-title">Table of Contents</div>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#how-to-release-a-new-prestashop-version">How to release a new PrestaShop version</a>
+      <ul>
+        <li><a href="#what-a-release-involves">What a release involves</a></li>
+        <li><a href="#types-of-releases">Types of releases</a></li>
+        <li><a href="#how-maintainers-and-contributors-can-help">How maintainers and contributors can help</a></li>
+        <li><a href="#build-your-own-package">Build your own package</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </div>
+</div>
+
 
       <div class="col-xl ml-auto">
-        <div class="content"><h2 id="how-to-release-a-new-prestashop-version">How to release a new PrestaShop version</h2>
-<p>This section describes the release process, step by step. A PrestaShop version release requires all these steps to be completed.</p>
-<h3 id="prerequisites">Prerequisites</h3>
-<p>To perform a build, you will need the following:</p>
+        <div class="content"><h1 id="how-to-release-a-new-prestashop-version">How to release a new PrestaShop version</h1>
+<p>New PrestaShop versions are released <strong>exclusively by PrestaShop SA</strong>.</p>
+<p>The release is orchestrated through <strong>Release Manager</strong>, an internal tool that automates and coordinates a long, multi-step process. Many of these steps require access to internal parts of the PrestaShop infrastructure, so they cannot be performed by maintainers or contributors outside the company. For this reason, the step-by-step release documentation previously published here is no longer maintained.</p>
+<h2 id="what-a-release-involves">What a release involves</h2>
+<p>A release covers much more than tagging the code on GitHub. Among other things, it includes:</p>
 <ul>
-<li><a href="https://git-scm.com/">Git</a>, so you can clone <a href="https://github.com/prestashop/prestashop">the project&rsquo;s Git repository</a> on your computer.</li>
-<li>The <a href="https://www.php.net/">PHP CLI</a> executable (within the <a href="https://devdocs.prestashop-project.org/8/basics/installation/system-requirements.md#php-requirements">compatible version range</a> of the PrestaShop version you will be building), so you can create a build.</li>
-<li>The <a href="https://getcomposer.org/">Composer</a> executable, to fetch PHP dependencies.</li>
-<li>The <a href="https://nodejs.org/">NodeJs CLI</a> executable (within the <a href="https://devdocs.prestashop-project.org/8/development/compile-assets.md#requirements">compatible version range</a>) and NPM, to compile assets.</li>
+<li>Freezing the version branch, updating the version number, the changelog and the contributors list.</li>
+<li>Updating the translation catalogue on Crowdin.</li>
+<li>Merging security fixes that were prepared privately, and publishing the related security advisories.</li>
+<li>Building the ZIP packages and submitting them to the QA team for validation.</li>
+<li>Tagging the version and publishing the GitHub release.</li>
+<li>Registering the version on the PrestaShop Addons Marketplace and updating the compatibility of native modules.</li>
+<li>Updating the <a href="https://github.com/PrestaShop/distribution-api">Distribution API</a>, so that Update Assistant and existing shops are aware of the new version.</li>
+<li>Publishing the <a href="https://hub.docker.com/r/prestashop/prestashop/">Docker images</a>.</li>
+<li>Announcing the release.</li>
 </ul>
-
-<div class="notices note" >Some of steps will require special tools or access rights which are currently not accessible for maintainers outside the PrestaShop Company. A notice indicates when this is the case.</div>
-
-<h3 id="different-types-of-releases">Different types of releases</h3>
-<p>We currently have 4 kind of new releases for PrestaShop:</p>
+<h2 id="types-of-releases">Types of releases</h2>
 <ul>
-<li>security patch releases</li>
-<li>regular patch releases</li>
-<li>minor releases</li>
-<li>major releases</li>
+<li><strong>Major and minor releases</strong> (for example 9.1.0, 9.2.0) ship new features and improvements, and may go through beta and release candidate phases.</li>
+<li><strong>Patch releases</strong> (for example 9.1.1) ship bug fixes from the patch branch (for example <code>9.1.x</code>).</li>
+<li><strong>Security patch releases</strong> ship only the fixes for major security issues. They are built from the latest released tag rather than from the patch branch, so they stay small and easy to apply. See for example <a href="https://github.com/PrestaShop/PrestaShop/compare/9.2.0...9.2.1">PrestaShop 9.2.1</a>.</li>
 </ul>
-<p>Security patch releases contain security fixes for major security issues. Please read <a href="/maintainers-guide/processes/release/prestashop/security/">about them</a>.</p>
-<h3 id="process-overview">Process overview</h3>
-<ol>
-<li>
-<p><strong><a href="/maintainers-guide/processes/release/prestashop/preliminary-tasks/">Perform preliminary tasks</a></strong>: (click to see the full step)</p>
-<p>Short summary:</p>
+<h2 id="how-maintainers-and-contributors-can-help">How maintainers and contributors can help</h2>
+<p>Even if the release itself is handled by PrestaShop SA, the community plays a key role in its quality:</p>
 <ul>
-<li>
-<p><strong>Communicate and update GitHub milestone</strong></p>
-</li>
-<li>
-<p><strong>Freeze development step and create build branch</strong></p>
-</li>
-<li>
-<p><strong>Update the version number in the Core.</strong></p>
-</li>
-<li>
-<p><strong>Make sure the default translation catalogue has been updated and pushed to Crowdin.</strong><br>
-<em>To make any new wordings translatable.</em></p>
-</li>
-<li>
-<p><strong>Lock the theme version.</strong></p>
-</li>
-<li>
-<p><strong>Release any necessary improvement on the Update Assistant module.</strong></p>
-</li>
-<li>
-<p><strong>Perform manual verifications.</strong>
-<em>To make sure that the project is ready to be built.</em></p>
-</li>
-<li>
-<p><strong>Set up the new version on the PrestaShop Addons Marketplace and update native modules' compatibility.</strong><br>
-<em>To allow the PrestaShop Addons Marketplace and its API to serve modules compatible with this new PrestaShop version.</em></p>
-</li>
+<li><strong>Follow the project progress.</strong> Pull requests merged for a version are assigned to its <a href="https://github.com/PrestaShop/PrestaShop/milestones">milestone</a>, and releases are announced on the <a href="https://build.prestashop-project.org/">PrestaShop Project blog</a>.</li>
+<li><strong>Test pre-releases.</strong> Beta and release candidate versions are published so that the community can test them before the final release.</li>
+<li><strong>Report issues</strong> on <a href="https://github.com/PrestaShop/PrestaShop/issues">GitHub</a>, and report vulnerabilities through the <a href="https://github.com/PrestaShop/PrestaShop/security/policy">security policy</a> instead of public issues.</li>
+<li><strong>Contribute fixes</strong> to the relevant branch, following the <a href="https://devdocs.prestashop-project.org/9/contribute/contribution-guidelines/">contribution guidelines</a>.</li>
 </ul>
-</li>
-<li>
-<p><strong><a href="/maintainers-guide/processes/release/prestashop/create-build/">Create a new build</a></strong>: (click to see the full step)</p>
-<p>Short summary:</p>
-<ul>
-<li>
-<p><strong>Merge security PRs locally.</strong><br>
-<em>Any security PRs must be merged on a local branch before making them public.</em></p>
-</li>
-<li>
-<p><strong>Update the Changelog and Contributors list.</strong><br>
-<em>These files must be included in the build.</em></p>
-</li>
-<li>
-<p><strong>Push your work into the build branch.</strong><br>
-<em>Allows the base branch to continue receiving merges while your build is being validated.</em></p>
-</li>
-<li>
-<p><strong>Build and store the zip archive.</strong><br>
-<em>The ZIP archive contains the software (including third party dependencies) and compiled assets (Javascript and CSS), but not the development sources, dev dependencies &amp; tests.</em></p>
-</li>
-<li>
-<p><strong>Deliver to QA team.</strong></p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong><a href="/maintainers-guide/processes/release/prestashop/release-publicly/">Release the version publicly</a></strong>: (click to see the full step)</p>
-<p>Short summary:</p>
-<ul>
-<li>
-<p><strong>Merge security PRs on GitHub.</strong><br>
-<em>And publish the security advisories.</em></p>
-</li>
-<li>
-<p><strong>Merge the updated Changelog and Contributors list on GitHub.</strong></p>
-</li>
-<li>
-<p><strong>Tag the version using Git. Do not push it just yet.</strong></p>
-</li>
-<li>
-<p><strong>Communicate and push/publish the tag and the release on GitHub.</strong>
-<em>Make sure to link to the PrestaShop SA versions page from the GitHub release description to ease access to the latest built package of PrestaShop</em></p>
-</li>
-</ul>
-</li>
-<li>
-<p><strong><a href="/maintainers-guide/processes/release/prestashop/final-steps/">Final steps</a></strong>: (click to see the full step)</p>
-<p>Short summary:</p>
-<ul>
-<li>
-<p><strong>Update API stream for Update Assistant.</strong><br>
-<em>So that the Update Assistant (autoupgrade) module becomes aware of the new release.</em></p>
-</li>
-<li>
-<p><strong>Create Docker images for the new version.</strong></p>
-</li>
-<li>
-<p><strong>Go through the checklist.</strong><br>
-<em>To make sure everything went all right.</em></p>
-</li>
-<li>
-<p><strong>Store the ZIP archive.</strong><br>
-<em>To keep track of all published versions.</em></p>
-</li>
-<li>
-<p><strong>Improve the process.</strong></p>
-</li>
-</ul>
-</li>
-</ol>
+<h2 id="build-your-own-package">Build your own package</h2>
+<p>If you need a ZIP archive of PrestaShop built from the sources (for example to create your own distribution), use the <a href="https://github.com/PrestaShop/PrestaShop/blob/develop/tools/build/README.md">Release Creator script</a> shipped with the PrestaShop sources. From the root of your clone, run:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell">php tools/build/CreateRelease.php --version<span class="o">=</span><span class="s2">&#34;9.2.1&#34;</span>
+</code></pre></div><p>The script builds the package from the files tracked by Git in your workspace, and creates a ZIP archive and an XML file with the checksums of every file in <code>tools/build/releases</code>. See the <a href="https://github.com/PrestaShop/PrestaShop/blob/develop/tools/build/README.md">Release Creator documentation</a> for all available options.</p>
 </div>
       </div>
     </div>

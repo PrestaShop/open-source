@@ -41,7 +41,7 @@ Requirements Mandatory requirements The module should be valid which means:" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.prestashop-project.org/maintainers-guide/processes/release/native-module/" /><meta property="article:section" content="maintainers-guide" />
 
-<meta property="article:modified_time" content="2025-06-10T17:19:55+02:00" />
+<meta property="article:modified_time" content="2026-12-02T18:31:20+01:00" />
 
 
 
@@ -314,6 +314,7 @@ Requirements Mandatory requirements The module should be valid which means:" />
             <li><a href="#create-a-github-release">Create a GitHub Release</a></li>
             <li><a href="#create-a-new-milestone">Create a new milestone</a></li>
             <li><a href="#addons-and-distribution-api">Addons and Distribution API</a></li>
+            <li><a href="#ship-the-new-version-with-prestashop">Ship the new version with PrestaShop</a></li>
           </ul>
         </li>
       </ul>
@@ -334,13 +335,14 @@ Requirements Mandatory requirements The module should be valid which means:" />
 <p>The module should be valid which means:</p>
 <ul>
 <li>it works as expected</li>
-<li>it complies with modules <a href="https://devdocs.prestashop-project.org/8/contribute/contribution-guidelines/project-modules/">contribution guidelines</a>: license headers must be valid and necessary files (LICENSE, CONTRIBUTORS) must be embedded</li>
+<li>it complies with modules <a href="https://devdocs.prestashop-project.org/9/contribute/contribution-guidelines/project-modules/">contribution guidelines</a>: license headers must be valid and necessary files (LICENSE, CONTRIBUTORS) must be embedded</li>
+<li>it declares the PrestaShop versions it supports (<code>ps_versions_compliancy</code> in <code>&lt;module_name&gt;.php</code>), and has been tested on each of them, including PrestaShop 9 when it is declared as compatible</li>
 </ul>
 <h3 id="recommended-requirements">Recommended requirements</h3>
 <p>It is recommended:</p>
 <ul>
-<li>to have enabled <a href="https://github.com/release-drafter/release-drafter">Release Drafter</a> on the module to automatize the process of creating a new GitHub release</li>
-<li>have enabled some Continous Integration tools such as phpstan or php-cs-fixer on the module</li>
+<li>to have enabled <a href="https://github.com/release-drafter/release-drafter">Release Drafter</a> on the module to automate the process of creating a new GitHub release</li>
+<li>to have enabled some Continuous Integration tools such as phpstan or php-cs-fixer on the module</li>
 </ul>
 <p>These tools will help releasing a clean module in a smooth manner but the release can happen without them.</p>
 <h2 id="release-process">Release process</h2>
@@ -371,7 +373,7 @@ Requirements Mandatory requirements The module should be valid which means:" />
 In the content section, write a small changelog: list the PRs merged since the last version so that people can know what is included in the release (see this <a href="https://github.com/PrestaShop/ps_shoppingcart/releases/tag/v2.0.3">example</a>).</p>
 <p>(by the way, GitHub is able to create the release <em>and</em> the tag at the same time from the &ldquo;create a new release&rdquo; page)</p>
 <p>Attach to GitHub release a stand-alone ready-to-use ZIP archive of the module.</p>
-<p>This archive must be a stand-alone running module, which means it musts embeds all necessary files for its correct behavior. This includes bundled frontend assets (JS, CSS), NPM dependencies or Composer dependencies.</p>
+<p>This archive must be a stand-alone running module, which means it must embed all necessary files for its correct behavior. This includes bundled frontend assets (JS, CSS), NPM dependencies or Composer dependencies.</p>
 <h3 id="create-a-new-milestone">Create a new milestone</h3>
 <p>Once the GitHub release is done, you can create a new milestone and close the old one.</p>
 <p>In the module&rsquo;s repository, click on <code>pull requests</code>, and then on <code>milestones</code> next to the search field.</p>
@@ -379,7 +381,10 @@ In the content section, write a small changelog: list the PRs merged since the l
 <h3 id="addons-and-distribution-api">Addons and Distribution API</h3>
 <p>PrestaShop 1.7 and 1.6 instances were able to download new versions of modules through the Addons API. Addons API monitors the modules listed into the GitHub repository <a href="https://github.com/PrestaShop/PrestaShop-modules">https://github.com/PrestaShop/PrestaShop-modules</a></p>
 <p>When a <code>master</code> branch of one of these modules receives an update, Addons API will update the ZIP it delivers with the new content within 24 hours.</p>
-<p>PrestaShop 8 and later now relies on <a href="https://github.com/PrestaShop/distribution-api">PrestaShop Modules Distribution API</a> that monitors GitHub releases and allow PrestaShop instances to poll for new module versions and download them.</p>
+<p>PrestaShop 8 and 9 rely on the <a href="https://github.com/PrestaShop/distribution-api">PrestaShop Modules Distribution API</a>, which monitors GitHub releases and allows PrestaShop instances to poll for new module versions and download them.</p>
+<h3 id="ship-the-new-version-with-prestashop">Ship the new version with PrestaShop</h3>
+<p>No manual action is needed to include the new module version in PrestaShop. An <a href="https://github.com/PrestaShop/PrestaShop/blob/develop/.github/workflows/cron_php_update_modules.yml">automated workflow</a> in the core repository runs daily, detects new releases of PrestaShop packages (modules, themes and libraries) and opens a Pull Request to update them on the maintained branches.</p>
+<p>The release of PrestaShop itself is handled by PrestaShop SA, see <a href="/maintainers-guide/processes/release/prestashop/">How to release a new PrestaShop version</a>.</p>
 </div>
       </div>
     </div>

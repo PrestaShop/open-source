@@ -14,29 +14,11 @@
     <loc>https://www.prestashop-project.org/maintainers-guide/how-to-become-a-maintainer/</loc>
     <lastmod>2023-01-06T10:55:58+01:00</lastmod>
   </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/preliminary-tasks/</loc>
-    <lastmod>2025-12-12T09:58:09+01:00</lastmod>
-  </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/security/</loc>
-    <lastmod>2024-05-16T09:23:50+02:00</lastmod>
-  </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/how-to-become-a-committer/</loc>
     <lastmod>2026-02-23T16:34:10+01:00</lastmod>
   </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/create-version-branch/</loc>
-    <lastmod>2025-12-11T23:00:56+01:00</lastmod>
-  </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/create-build/</loc>
-    <lastmod>2025-12-12T08:27:56+01:00</lastmod>
-  </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/summary-github-lifecycle/</loc>
     <lastmod>2026-11-06T14:20:35+01:00</lastmod>
-  </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/release-publicly/</loc>
-    <lastmod>2025-05-08T16:47:48+01:00</lastmod>
-  </url><url>
-    <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/final-steps/</loc>
-    <lastmod>2026-06-03T17:09:13+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/</loc>
     <lastmod>2023-12-18T17:58:11+01:00</lastmod>
@@ -101,13 +83,13 @@
     <lastmod>2025-06-10T17:19:55+02:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/</loc>
-    <lastmod>2023-04-24T17:02:58+02:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/native-module/</loc>
-    <lastmod>2025-06-10T17:19:55+02:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/prestashop/</loc>
-    <lastmod>2025-12-12T08:27:30+01:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/processes/release/autoupgrade/</loc>
     <lastmod>2025-05-09T09:51:47+01:00</lastmod>
@@ -149,7 +131,7 @@
     <lastmod>2023-11-21T14:34:45+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/maintainers-guide/processes/</loc>
-    <lastmod>2024-11-12T16:16:04+01:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/project-organization/quality-council/processes/</loc>
     <lastmod>2024-03-27T09:05:32+01:00</lastmod>
@@ -208,7 +190,7 @@
     <lastmod>2023-02-24T16:16:48+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/project-organization/quality-council/processes/test-pr-and-branches/vagrant/</loc>
-    <lastmod>2025-05-07T17:21:58+02:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/releases/prestashop80/</loc>
     <lastmod>2023-04-26T14:10:35+02:00</lastmod>
@@ -217,6 +199,6 @@
     <lastmod>2025-06-10T17:19:55+02:00</lastmod>
   </url><url>
     <loc>https://www.prestashop-project.org/releases/prestashop90/</loc>
-    <lastmod>2026-02-19T15:16:32+01:00</lastmod>
+    <lastmod>2026-12-02T18:31:20+01:00</lastmod>
   </url>
 </urlset>
