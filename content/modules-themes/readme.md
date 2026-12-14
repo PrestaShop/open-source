@@ -51,6 +51,14 @@ Please keep in mind that the current rules are a proposal, and they may evolve d
 - Source code: [https://github.com/PrestaSafe/prettyblocks](https://github.com/PrestaSafe/prettyblocks)
 - Download link: [https://github.com/PrestaSafe/prettyblocks/releases](https://github.com/PrestaSafe/prettyblocks/releases)
 
+### Spam Killer Contact Protection
+- Developer: ModuleShops.com
+- Description: Stops contact form spam without a captcha: honeypot, time trap, rate limit, link/keyword/e-mail domain filters, optional Cloudflare Turnstile.
+- GitHub username: @moduleshops
+- Keywords: anti-spam, contact form, honeypot, turnstile, security
+- Source code: https://github.com/moduleshops/spamkillercontact
+- Download link: https://github.com/moduleshops/spamkillercontact/releases
+
 
 ---
 
