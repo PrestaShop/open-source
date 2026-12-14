@@ -51,6 +51,14 @@ Please keep in mind that the current rules are a proposal, and they may evolve d
 - Source code: [https://github.com/PrestaSafe/prettyblocks](https://github.com/PrestaSafe/prettyblocks)
 - Download link: [https://github.com/PrestaSafe/prettyblocks/releases](https://github.com/PrestaSafe/prettyblocks/releases)
 
+### Order Cleanup Tool
+- Developer: ModuleShops.com
+- Description: Delete test or old orders safely by date range and status from a dedicated admin page, with a dry-run preview.
+- GitHub username: @moduleshops
+- Keywords: orders, cleanup, delete orders, admin, maintenance
+- Source code: https://github.com/moduleshops/ordercleanuptool
+- Download link: https://github.com/moduleshops/ordercleanuptool/releases
+
 
 ---
 
