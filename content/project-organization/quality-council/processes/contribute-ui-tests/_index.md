@@ -105,7 +105,7 @@ Once your test runs successfully locally:
 
 * Push your branch
 * Open a Pull Request targeting the `develop` branch
-* Trigger a run from your fork of the GitHub Action `ga.tests.ui.pr`
+* Trigger a run of the **UI tests campaigns** workflow from your fork of PrestaShop ([how to run it](https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github))
 
 Make sure all checks pass before requesting a review.
 
