@@ -38,7 +38,7 @@ Merge Pull Request Here is the explanation of how you should create your merge p
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.prestashop-project.org/maintainers-guide/processes/creating-merge-pull-requests/" /><meta property="article:section" content="maintainers-guide" />
 
-<meta property="article:modified_time" content="2023-04-24T17:02:58+02:00" />
+<meta property="article:modified_time" content="2026-12-15T09:51:44+01:00" />
 
 
 
@@ -314,19 +314,18 @@ Merge Pull Request Here is the explanation of how you should create your merge p
 <h2 id="running-automatic-tests-on-a-pull-request">Running automatic tests on a Pull Request</h2>
 <p>In some cases to help the QA team or to allow the validation of a PR more quickly, you may need to run the automatic test for a specific PR. Lucky for us we have a very convenient tool that allows doing this, so let’s say you need to validate a PR with ID number #12345:</p>
 <ul>
-<li>Go to the tool repository <a href="https://github.com/PrestaShop/ga.tests.ui.pr">https://github.com/PrestaShop/ga.tests.ui.pr</a></li>
-<li>You need to clone this repository on your own organization (for example <a href="https://github.com/jolelievre/ga.tests.ui.pr">https://github.com/jolelievre/ga.tests.ui.pr</a>)</li>
-<li>Make sure you always keep your fork up to date by syncing the branches</li>
-<li>Go to your fork repository and then go to <strong>Actions</strong> and select <strong>Testing PrestaShop pull requests</strong> workflow</li>
+<li>The tool is the <strong>UI tests campaigns</strong> workflow of the core repository: it runs from your own fork of PrestaShop (for example <a href="https://github.com/jolelievre/PrestaShop">https://github.com/jolelievre/PrestaShop</a>), with the GitHub runners of your account</li>
+<li>Make sure the <code>develop</code> branch of your fork is up to date by syncing it, the workflow is not listed otherwise</li>
+<li>Go to your fork repository and then go to <strong>Actions</strong> and select <strong>UI tests campaigns</strong> workflow</li>
 <li>You can now launch a manual workflow by clicking on <strong>Run workflow</strong> where you need to specify a few parameters:
 <ul>
-<li><strong>Pull request Id</strong>: The id of the PR you wish to test (in our example <code>12345</code>)</li>
-<li><strong>Base branch to rebase the PR:</strong> The branch used as a target for your PR</li>
-<li><strong>Rebase or merge the pull request:</strong> For regular contributions PR you can leave the default choice <code>rebase</code> For merge Pull Requests you should select <code>merge</code></li>
+<li><strong>Pull request to test</strong>: The id of the PR you wish to test (in our example <code>12345</code>). For your own PR you can leave it empty and select the branch of the PR in <strong>Use workflow from</strong> instead</li>
+<li><strong>Database</strong>: <code>mysql</code> or <code>mariadb</code>, a PR is validated with one run for each (<code>8.2.x</code> is tested with MySQL only)</li>
 <li><strong>PHP version</strong>: select the one you need or keep the default value</li>
-<li><strong>Node version</strong>: select the one you need or keep the default value</li>
 </ul>
 </li>
+<li>The PR is always merged into its target branch before the tests: there is nothing to select for this, merge Pull Requests and regular contributions are tested the same way</li>
+<li>The same can be done from the command line, see the <a href="https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github">README of the UI tests</a></li>
 <li>Now you can let the workflow run, it is strongly advised to copy the URL to your created run and post it as a comment in the related PR because it’s hard to tell runs apart from your list so it will save time for everyone.</li>
 <li>You can now wait for the workflow to run. Be aware that some tests may be failing but you should <strong>always compare them to the nightly run reports</strong> <a href="https://nightly.prestashop.com/">https://nightly.prestashop.com/</a> Because some branches may be in an unstable state during development, it doesn’t necessarily mean that your PR has introduced a bug, the bug may have already present. In case of doubts always ask for the QA team’s opinion.</li>
 </ul>
