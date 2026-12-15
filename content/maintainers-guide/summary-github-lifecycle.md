@@ -110,7 +110,7 @@ Some Pull Requests however cannot be tested by QA team, the Developers team migh
 
 Pull Requests can also be tested by the community: the "Waiting for QA by Community" label is used to request it, and the "QA ✔️ by Community" label is applied once the test is done. This label is equivalent to "QA approved" only if the test was performed by a [Committer][committers]. Otherwise, the Pull Request must still be validated by the QA team (or by a Committer).
 
-PrestaShop project has UI tests. These tests can be executed on each Pull Request thanks to [`ga.tests.ui.pr` tool](https://github.com/PrestaShop/ga.tests.ui.pr/). Please read the README file of this tool and fill the Pull Request description with the execution URL. 
+PrestaShop project has UI tests. These tests can be executed on each Pull Request thanks to the **UI tests campaigns** workflow of the repository, launched from a fork of PrestaShop. Please read [how to run it](https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github) and fill the Pull Request description with the execution URL. 
 
 If the Pull Request is tested successfully, the label "QA approved" is applied. Else, the author is notified about the Issues found by the tests.
 

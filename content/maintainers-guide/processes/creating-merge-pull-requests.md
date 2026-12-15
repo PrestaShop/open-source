@@ -28,15 +28,14 @@ Here is the explanation of how you should create your merge pull request (from t
 
 In some cases to help the QA team or to allow the validation of a PR more quickly, you may need to run the automatic test for a specific PR. Lucky for us we have a very convenient tool that allows doing this, so let’s say you need to validate a PR with ID number #12345:
 
-- Go to the tool repository [https://github.com/PrestaShop/ga.tests.ui.pr](https://github.com/PrestaShop/ga.tests.ui.pr)
-- You need to clone this repository on your own organization (for example [https://github.com/jolelievre/ga.tests.ui.pr](https://github.com/jolelievre/ga.tests.ui.pr))
-- Make sure you always keep your fork up to date by syncing the branches
-- Go to your fork repository and then go to **Actions** and select **Testing PrestaShop pull requests** workflow
+- The tool is the **UI tests campaigns** workflow of the core repository: it runs from your own fork of PrestaShop (for example [https://github.com/jolelievre/PrestaShop](https://github.com/jolelievre/PrestaShop)), with the GitHub runners of your account
+- Make sure the `develop` branch of your fork is up to date by syncing it, the workflow is not listed otherwise
+- Go to your fork repository and then go to **Actions** and select **UI tests campaigns** workflow
 - You can now launch a manual workflow by clicking on **Run workflow** where you need to specify a few parameters:
-  - **Pull request Id**: The id of the PR you wish to test (in our example `12345`)
-  - **Base branch to rebase the PR:** The branch used as a target for your PR
-  - **Rebase or merge the pull request:** For regular contributions PR you can leave the default choice `rebase` For merge Pull Requests you should select `merge`
+  - **Pull request to test**: The id of the PR you wish to test (in our example `12345`). For your own PR you can leave it empty and select the branch of the PR in **Use workflow from** instead
+  - **Database**: `mysql` or `mariadb`, a PR is validated with one run for each (`8.2.x` is tested with MySQL only)
   - **PHP version**: select the one you need or keep the default value
-  - **Node version**: select the one you need or keep the default value
+- The PR is always merged into its target branch before the tests: there is nothing to select for this, merge Pull Requests and regular contributions are tested the same way
+- The same can be done from the command line, see the [README of the UI tests](https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github)
 - Now you can let the workflow run, it is strongly advised to copy the URL to your created run and post it as a comment in the related PR because it’s hard to tell runs apart from your list so it will save time for everyone.
 - You can now wait for the workflow to run. Be aware that some tests may be failing but you should **always compare them to the nightly run reports** [https://nightly.prestashop.com/](https://nightly.prestashop.com/) Because some branches may be in an unstable state during development, it doesn’t necessarily mean that your PR has introduced a bug, the bug may have already present. In case of doubts always ask for the QA team’s opinion.

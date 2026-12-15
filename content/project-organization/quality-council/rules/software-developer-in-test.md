@@ -12,7 +12,7 @@ title: Software Developer in Test
 - Projects to maintain
     - UI Tests on Core & Modules
     - Test Environment (Docker image, at the moment)
-    - `ga.tests.ui.pr`
+    - `ui-tests-stats`
     - `tests-scenarios`
 
 ### How to become a Committer ?

@@ -27,7 +27,7 @@ We can see that in **violet** we've put the "**Branch "** we're interested in an
 
 Still with this **Branch**, We advise you to launch the automated Tests.
 
-ℹ️ To start the automated tests, you can go to https://github.com/PrestaShop/ga.tests.ui.pr, on the readme.md file, you will have all the information you need to run the automated tests
+ℹ️ To start the automated tests, launch the **UI tests campaigns** workflow from your fork of PrestaShop: the [README of the UI tests](https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github) has all the information you need to run them
 
 
 ### 2. Replicating the issue
