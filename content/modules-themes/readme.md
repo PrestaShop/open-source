@@ -51,6 +51,14 @@ Please keep in mind that the current rules are a proposal, and they may evolve d
 - Source code: [https://github.com/PrestaSafe/prettyblocks](https://github.com/PrestaSafe/prettyblocks)
 - Download link: [https://github.com/PrestaSafe/prettyblocks/releases](https://github.com/PrestaSafe/prettyblocks/releases)
 
+### JSON-LD Rich Snippets
+- Developer: ModuleShops.com
+- Description: Adds Product and BreadcrumbList schema.org JSON-LD structured data for Google rich results, no configuration needed.
+- GitHub username: @moduleshops
+- Keywords: seo, json-ld, schema.org, rich snippets, structured data
+- Source code: https://github.com/moduleshops/mhjsonld
+- Download link: https://github.com/moduleshops/mhjsonld/releases
+
 
 ---
 
