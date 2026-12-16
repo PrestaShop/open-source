@@ -51,6 +51,14 @@ Please keep in mind that the current rules are a proposal, and they may evolve d
 - Source code: [https://github.com/PrestaSafe/prettyblocks](https://github.com/PrestaSafe/prettyblocks)
 - Download link: [https://github.com/PrestaSafe/prettyblocks/releases](https://github.com/PrestaSafe/prettyblocks/releases)
 
+### Upgrade Readiness Checker for PrestaShop 9
+- Developer: Yasir Ahmed
+- Description: Read-only module for PrestaShop 1.6.1 to 8 that reports the modules, overrides, changed core files and server settings that will block an upgrade to PrestaShop 9.
+- GitHub username: @ahmedyash
+- Keywords: upgrade, migration, prestashop 9, compatibility, modules, overrides, audit
+- Source code: https://github.com/ahmedyash/prestashop-9-upgrade-checker
+- Download link: https://github.com/ahmedyash/prestashop-9-upgrade-checker/releases
+
 
 ---
 
