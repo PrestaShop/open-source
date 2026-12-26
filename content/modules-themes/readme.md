@@ -51,6 +51,14 @@ Please keep in mind that the current rules are a proposal, and they may evolve d
 - Source code: [https://github.com/PrestaSafe/prettyblocks](https://github.com/PrestaSafe/prettyblocks)
 - Download link: [https://github.com/PrestaSafe/prettyblocks/releases](https://github.com/PrestaSafe/prettyblocks/releases)
 
+### Discount code check
+- Developer: [AskProt](https://askprot.com/en/)
+- Description: Shows in the back office which discount codes do not work and why, and which conditions can stop a customer. It only reads.
+- GitHub username: @askprot
+- Keywords: discount codes, cart rules, coupons, back office, report
+- Source code: https://github.com/askprot/askprotcouponcheck
+- Download link: https://github.com/askprot/askprotcouponcheck/releases
+
 
 ---
 
